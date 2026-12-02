@@ -4,13 +4,17 @@
  */
 package co.edu.sena.exerciseagentea.view;
 
+import co.edu.sena.exerciseagentea.controller.IRoleController;
 import co.edu.sena.exerciseagentea.controller.IShedController;
 import co.edu.sena.exerciseagentea.controller.IUserController;
+import co.edu.sena.exerciseagentea.controller.RoleController;
 import co.edu.sena.exerciseagentea.controller.ShedController;
 import co.edu.sena.exerciseagentea.controller.UserController;
+import co.edu.sena.exerciseagentea.model.Role;
 import co.edu.sena.exerciseagentea.model.Shed;
 import co.edu.sena.exerciseagentea.model.User;
 import co.edu.sena.exerciseagentea.utils.MessageUtils;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -22,7 +26,8 @@ import javax.swing.table.DefaultTableModel;
 public class JFrameUser extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JFrameUser.class.getName());
-    private final IUserController userController = new UserController();    
+    private final IUserController userController = new UserController();  
+    private final IRoleController roleController = new RoleController();
     
     /**
      * Creates new form JFrameShed
@@ -30,6 +35,18 @@ public class JFrameUser extends javax.swing.JFrame {
     public JFrameUser() {
         initComponents();
         fillTable();
+        fillComboRoles();
+    }
+    
+    public void fillComboRoles()
+    {
+        try {
+            DefaultComboBoxModel model = new DefaultComboBoxModel();
+            jComboBoxRole.setModel(model);
+            model.addAll(roleController.findAll());
+        } catch (Exception ex) {
+            MessageUtils.getInstance().showError(ex.getMessage());
+        }
     }
     
     public void fillTable()
@@ -254,76 +271,87 @@ public class JFrameUser extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonCleanActionPerformed
 
     private void jButtonInsertActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonInsertActionPerformed
-//        try {
-//            Shed shed = new Shed();
-//            shed.setNumber(Integer.parseInt(jTextFieldDocument.getText()));
-//            shed.setStatus(jComboBoxStatus.getSelectedItem().toString());
-//            
-//            shedController.insert(shed);
-//            MessageUtils.getInstance().showInfo("El registro fue creado exitosamente");
-//            clear();
-//            fillTable();            
-//        }catch (NumberFormatException ex) {
-//            MessageUtils.getInstance().showError("El número del galpón debe contener solo números");
-//        } 
-//        catch (Exception ex) {
-//            MessageUtils.getInstance().showError(ex.getMessage());
-//        }
+        try {
+            User user = new User();
+            user.setDocument(Long.parseLong(jTextFieldDocument.getText()));
+            user.setEmail(jTextFieldEmail.getText());
+            user.setFullname(jTextFieldFullname.getText());
+            user.setPassword(String.valueOf(jPasswordField1.getPassword()));
+            user.setStatus(jComboBoxStatus.getSelectedItem().toString());
+            user.setRole((Role)jComboBoxRole.getSelectedItem());
+            
+            userController.insert(user);
+            MessageUtils.getInstance().showInfo("El registro fue creado exitosamente");
+            clear();
+            fillTable();            
+        }catch (NumberFormatException ex) {
+            MessageUtils.getInstance().showError("El documento debe contener solo números");
+        } 
+        catch (Exception ex) {
+            MessageUtils.getInstance().showError(ex.getMessage());
+        }
     }//GEN-LAST:event_jButtonInsertActionPerformed
 
     private void jButtonUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonUpdateActionPerformed
-//        try {
-//            Shed shed = new Shed();
-//            shed.setId(Integer.parseInt(jTextFieldId.getText()));
-//            shed.setNumber(Integer.parseInt(jTextFieldDocument.getText()));
-//            shed.setStatus(jComboBoxStatus.getSelectedItem().toString());
-//            
-//            shedController.update(shed);
-//            MessageUtils.getInstance().showInfo("El registro fue modificado exitosamente");
-//            clear();
-//            fillTable();            
-//        }catch (NumberFormatException ex) {
-//            MessageUtils.getInstance().showError("El número del galpón debe contener solo números");
-//        } 
-//        catch (Exception ex) {
-//            MessageUtils.getInstance().showError(ex.getMessage());
-//        }
+        try {
+            User user = new User();
+            user.setId(Integer.parseInt(jTextFieldId.getText()));
+            user.setDocument(Long.parseLong(jTextFieldDocument.getText()));
+            user.setEmail(jTextFieldEmail.getText());
+            user.setFullname(jTextFieldFullname.getText());
+            user.setPassword(String.valueOf(jPasswordField1.getPassword()));
+            user.setStatus(jComboBoxStatus.getSelectedItem().toString());
+            user.setRole((Role)jComboBoxRole.getSelectedItem());
+            
+            userController.update(user);
+            MessageUtils.getInstance().showInfo("El registro fue modificado exitosamente");
+            clear();
+            fillTable();            
+        }catch (NumberFormatException ex) {
+            MessageUtils.getInstance().showError("El documento debe contener solo números");
+        } 
+        catch (Exception ex) {
+            MessageUtils.getInstance().showError(ex.getMessage());
+        }
     }//GEN-LAST:event_jButtonUpdateActionPerformed
 
     private void jButtonDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDeleteActionPerformed
-//        int option = MessageUtils.getInstance().showConfirm("Está seguro de eliminar el registro?");
-//        if(option == JOptionPane.YES_OPTION)
-//        {
-//            try {
-//                shedController.delete(Integer.parseInt(jTextFieldId.getText()));
-//                MessageUtils.getInstance().showInfo("Registro eliminado exitosamente");
-//                clear();
-//                fillTable();
-//            } catch (Exception ex) {
-//                MessageUtils.getInstance().showError(ex.getMessage());
-//            }            
-//        }
+        int option = MessageUtils.getInstance().showConfirm("Está seguro de eliminar el registro?");
+        if(option == JOptionPane.YES_OPTION)
+        {
+            try {
+                userController.delete(Integer.parseInt(jTextFieldId.getText()));
+                MessageUtils.getInstance().showInfo("Registro eliminado exitosamente");
+                clear();
+                fillTable();
+            } catch (Exception ex) {
+                MessageUtils.getInstance().showError(ex.getMessage());
+            }            
+        }
     }//GEN-LAST:event_jButtonDeleteActionPerformed
 
     private void jTableUsersMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableUsersMouseClicked
-//        int rowSelected = jTableUsers.getSelectedRow();
-//        if(rowSelected != -1)
-//        {
-//            jButtonUpdate.setEnabled(true);
-//            jButtonDelete.setEnabled(true);
-//            jButtonInsert.setEnabled(false);
-//            
-//            int idSelected = Integer.parseInt(jTableUsers.getValueAt(rowSelected, 0).toString());
-//            try {
-//                //consultar por id
-//                Shed shed = shedController.find(idSelected);
-//                jTextFieldId.setText(String.valueOf(idSelected));
-//                jTextFieldDocument.setText(String.valueOf(shed.getNumber()));
-//                jComboBoxStatus.setSelectedItem(shed.getStatus());
-//            } catch (Exception ex) {
-//                MessageUtils.getInstance().showError(ex.getMessage());
-//            }
-//        }
+        int rowSelected = jTableUsers.getSelectedRow();
+        if(rowSelected != -1)
+        {
+            jButtonUpdate.setEnabled(true);
+            jButtonDelete.setEnabled(true);
+            jButtonInsert.setEnabled(false);
+            
+            int idSelected = Integer.parseInt(jTableUsers.getValueAt(rowSelected, 0).toString());
+            try {
+                //consultar por id
+                User user = userController.find(idSelected);
+                jTextFieldId.setText(String.valueOf(idSelected));
+                jTextFieldDocument.setText(String.valueOf(user.getDocument()));
+                jTextFieldEmail.setText(user.getEmail());
+                jTextFieldFullname.setText(user.getFullname());
+                jComboBoxRole.setSelectedItem(user.getRole().getId());
+                jComboBoxStatus.setSelectedItem(user.getStatus());
+            } catch (Exception ex) {
+                MessageUtils.getInstance().showError(ex.getMessage());
+            }
+        }
     }//GEN-LAST:event_jTableUsersMouseClicked
 
     public void clear()
