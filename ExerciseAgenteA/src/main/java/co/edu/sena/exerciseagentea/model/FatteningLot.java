@@ -12,19 +12,19 @@ package co.edu.sena.exerciseagentea.model;
  */
 public class FatteningLot {
     private int id;
-    private int lotCode;
+    private String lotCode;
     private String birthdate;
     private int density;
     private int initialNumber;
     private int finalNumber;
-    private int initialWeight;
+    private double initialWeight;
     private Line line;
     private Shed shed;
     
     public FatteningLot() {
     }
 
-    public FatteningLot(int id, int lotCode, String birthdate, int density, int initialNumber, int finalNumber, int initialWeight, Line line, Shed shed) {
+    public FatteningLot(int id, String lotCode, String birthdate, int density, int initialNumber, int finalNumber, double initialWeight, Line line, Shed shed) {
         this.id = id;
         this.lotCode = lotCode;
         this.birthdate = birthdate;
@@ -44,11 +44,11 @@ public class FatteningLot {
         this.id = id;
     }
 
-    public int getLotCode() {
+    public String getLotCode() {
         return lotCode;
     }
 
-    public void setLotCode(int lotCode) {
+    public void setLotCode(String lotCode) {
         this.lotCode = lotCode;
     }
 
@@ -84,11 +84,11 @@ public class FatteningLot {
         this.finalNumber = finalNumber;
     }
 
-    public int getInitialWeight() {
+    public double getInitialWeight() {
         return initialWeight;
     }
 
-    public void setInitialWeight(int initialWeight) {
+    public void setInitialWeight(double initialWeight) {
         this.initialWeight = initialWeight;
     }
 
