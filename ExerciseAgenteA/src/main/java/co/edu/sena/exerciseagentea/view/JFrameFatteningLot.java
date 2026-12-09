@@ -7,19 +7,16 @@ package co.edu.sena.exerciseagentea.view;
 import co.edu.sena.exerciseagentea.controller.FatteningLotController;
 import co.edu.sena.exerciseagentea.controller.IFatteningLotController;
 import co.edu.sena.exerciseagentea.controller.ILineController;
-import co.edu.sena.exerciseagentea.controller.IRoleController;
 import co.edu.sena.exerciseagentea.controller.IShedController;
-import co.edu.sena.exerciseagentea.controller.IUserController;
 import co.edu.sena.exerciseagentea.controller.LineController;
-import co.edu.sena.exerciseagentea.controller.RoleController;
 import co.edu.sena.exerciseagentea.controller.ShedController;
-import co.edu.sena.exerciseagentea.controller.UserController;
 import co.edu.sena.exerciseagentea.model.FatteningLot;
 import co.edu.sena.exerciseagentea.model.Line;
-import co.edu.sena.exerciseagentea.model.Role;
 import co.edu.sena.exerciseagentea.model.Shed;
-import co.edu.sena.exerciseagentea.model.User;
+import co.edu.sena.exerciseagentea.utils.ConvertUtils;
 import co.edu.sena.exerciseagentea.utils.MessageUtils;
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.time.LocalDate;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
@@ -74,8 +71,8 @@ public class JFrameFatteningLot extends javax.swing.JFrame {
             for (FatteningLot s : fatteningLotController.findAll()) {
                 rows[0] = String.valueOf(s.getId());
                 rows[1] = s.getLotCode();
-                rows[2] = s.getLine().getName();
-                rows[3] = String.valueOf(s.getShed().getNumber());
+                rows[2] = s.getLineId().getName();
+                rows[3] = String.valueOf(s.getShedId().getNumber());
                 model.addRow(rows);
             }
         } catch (Exception ex) {
@@ -299,13 +296,13 @@ public class JFrameFatteningLot extends javax.swing.JFrame {
         try {
             FatteningLot fatteningLot = new FatteningLot();
             fatteningLot.setLotCode(jTextFieldCode.getText());
-            fatteningLot.setBirthdate(datePickerBirth.getDate().toString());
+            fatteningLot.setBirthdate(ConvertUtils.getInstance().localDateToDate(datePickerBirth.getDate()));
             fatteningLot.setDensity(Integer.parseInt(jTextFieldDensity.getText()));
             fatteningLot.setFinalNumber(Integer.parseInt(jTextFieldFinalNumber.getText()));
             fatteningLot.setInitialNumber(Integer.parseInt(jTextFieldInitialNumber.getText()));
-            fatteningLot.setInitialWeight(Double.parseDouble(jTextFieldInitialWeight.getText()));
-            fatteningLot.setLine((Line)jComboBoxLine.getSelectedItem());
-            fatteningLot.setShed((Shed)jComboBoxShed.getSelectedItem());
+            fatteningLot.setInitialWeight(new BigDecimal(jTextFieldInitialWeight.getText()));
+            fatteningLot.setLineId((Line)jComboBoxLine.getSelectedItem());
+            fatteningLot.setShedId((Shed)jComboBoxShed.getSelectedItem());
             
             fatteningLotController.insert(fatteningLot);
             MessageUtils.getInstance().showInfo("El registro fue creado exitosamente");
@@ -324,13 +321,13 @@ public class JFrameFatteningLot extends javax.swing.JFrame {
             FatteningLot fatteningLot = new FatteningLot();
             fatteningLot.setId(Integer.parseInt(jTextFieldId.getText()));
             fatteningLot.setLotCode(jTextFieldCode.getText());
-            fatteningLot.setBirthdate(datePickerBirth.getDate().toString());
+            fatteningLot.setBirthdate(ConvertUtils.getInstance().localDateToDate(datePickerBirth.getDate()));
             fatteningLot.setDensity(Integer.parseInt(jTextFieldDensity.getText()));
             fatteningLot.setFinalNumber(Integer.parseInt(jTextFieldFinalNumber.getText()));
             fatteningLot.setInitialNumber(Integer.parseInt(jTextFieldInitialNumber.getText()));
-            fatteningLot.setInitialWeight(Double.parseDouble(jTextFieldInitialWeight.getText()));
-            fatteningLot.setLine((Line)jComboBoxLine.getSelectedItem());
-            fatteningLot.setShed((Shed)jComboBoxShed.getSelectedItem());
+            fatteningLot.setInitialWeight(new BigDecimal(jTextFieldInitialWeight.getText()));
+            fatteningLot.setLineId((Line)jComboBoxLine.getSelectedItem());
+            fatteningLot.setShedId((Shed)jComboBoxShed.getSelectedItem());
             
             fatteningLotController.update(fatteningLot);
             MessageUtils.getInstance().showInfo("El registro fue modificado exitosamente");
@@ -376,11 +373,10 @@ public class JFrameFatteningLot extends javax.swing.JFrame {
                 jTextFieldDensity.setText(String.valueOf(fatteningLot.getDensity()));
                 jTextFieldFinalNumber.setText(String.valueOf(fatteningLot.getFinalNumber()));
                 jTextFieldInitialNumber.setText(String.valueOf(fatteningLot.getInitialNumber()));
-                jTextFieldInitialWeight.setText(String.valueOf(fatteningLot.getInitialWeight()));
-                LocalDate date = LocalDate.parse(fatteningLot.getBirthdate());
-                datePickerBirth.setDate(date);
-                jComboBoxLine.setSelectedIndex(fatteningLot.getLine().getId());
-                jComboBoxShed.setSelectedIndex(fatteningLot.getShed().getId());
+                jTextFieldInitialWeight.setText(String.valueOf(fatteningLot.getInitialWeight()));                
+                datePickerBirth.setDate(ConvertUtils.getInstance().dateToLocalDate(fatteningLot.getBirthdate()));
+                jComboBoxLine.setSelectedIndex(fatteningLot.getLineId().getId());
+                jComboBoxShed.setSelectedIndex(fatteningLot.getShedId().getId());
             } catch (Exception ex) {
                 MessageUtils.getInstance().showError(ex.getMessage());
             }

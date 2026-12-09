@@ -4,8 +4,9 @@
  */
 package co.edu.sena.exerciseagentea.controller;
 
-import co.edu.sena.exerciseagentea.db.DBFatteningLot;
 import co.edu.sena.exerciseagentea.model.FatteningLot;
+import co.edu.sena.exerciseagentea.persistence.FatteningLotFacade;
+import java.math.BigDecimal;
 import java.util.List;
 
 
@@ -15,7 +16,7 @@ import java.util.List;
  * Objetivo: controlador lote de engorde
  */
 public class FatteningLotController implements IFatteningLotController {
-    private DBFatteningLot dbLot = new DBFatteningLot();    
+    private FatteningLotFacade fatteningLotFacade = new FatteningLotFacade();
 
     @Override
     public void insert(FatteningLot fatteningLot) throws Exception {
@@ -29,7 +30,7 @@ public class FatteningLotController implements IFatteningLotController {
             throw new Exception("El número de lote es obligatorio");
         }
         
-        if("".equals(fatteningLot.getBirthdate()))
+        if(fatteningLot.getBirthdate() == null)
         {
             throw new Exception("La fecha de nacimiento es obligatoria");
         }
@@ -54,22 +55,22 @@ public class FatteningLotController implements IFatteningLotController {
             throw new Exception("El número final no puede ser mayor al número inicial");
         }
         
-        if(fatteningLot.getInitialWeight() == 0.0)
+        if(fatteningLot.getInitialWeight() == BigDecimal.ZERO)
         {
             throw new Exception("El peso inicial es obligatorio");
         }        
         
-        if(fatteningLot.getLine() == null)
+        if(fatteningLot.getLineId() == null)
         {
             throw new Exception("La línea es obligatoria");
         }
         
-        if(fatteningLot.getShed() == null)
+        if(fatteningLot.getShedId() == null)
         {
             throw new Exception("el galpón es obligatorio");
         }
         
-        dbLot.insert(fatteningLot);
+        fatteningLotFacade.create(fatteningLot);
     }
 
     @Override
@@ -89,7 +90,7 @@ public class FatteningLotController implements IFatteningLotController {
             throw new Exception("El número de lote es obligatorio");
         }
         
-        if("".equals(fatteningLot.getBirthdate()))
+        if(fatteningLot.getBirthdate() == null)
         {
             throw new Exception("La fecha de nacimiento es obligatoria");
         }
@@ -114,17 +115,17 @@ public class FatteningLotController implements IFatteningLotController {
             throw new Exception("El número final no puede ser mayor al número inicial");
         }
         
-        if(fatteningLot.getInitialWeight() == 0.0)
+        if(fatteningLot.getInitialWeight() == BigDecimal.ZERO)
         {
             throw new Exception("El peso inicial es obligatorio");
         }        
         
-        if(fatteningLot.getLine() == null)
+        if(fatteningLot.getLineId() == null)
         {
             throw new Exception("La línea es obligatoria");
         }
         
-        if(fatteningLot.getShed() == null)
+        if(fatteningLot.getShedId() == null)
         {
             throw new Exception("el galpón es obligatorio");
         }               
@@ -136,7 +137,7 @@ public class FatteningLotController implements IFatteningLotController {
             throw new Exception("No existe el registro a actualizar");
         }
         
-        dbLot.update(fatteningLot);
+        fatteningLotFacade.edit(fatteningLot);
     }
 
     @Override
@@ -153,7 +154,7 @@ public class FatteningLotController implements IFatteningLotController {
             throw new Exception("No existe el registro a actualizar");
         }
         
-        dbLot.delete(id);
+        fatteningLotFacade.remove(fatteningLotExist);
     }
 
     @Override
@@ -163,12 +164,12 @@ public class FatteningLotController implements IFatteningLotController {
             throw new Exception("El id es obligatorio");
         }
         
-        return dbLot.find(id);
+        return fatteningLotFacade.find(id);
     }
 
     @Override
     public List<FatteningLot> findAll() throws Exception {
-        return dbLot.findAll();
+        return fatteningLotFacade.findAll();
     }
     
 }
